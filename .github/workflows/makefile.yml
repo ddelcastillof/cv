@@ -1,0 +1,32 @@
+name: Makefile CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Install TeX Live
+      uses: TeX-Live/setup-texlive-action@v4
+      with:
+        version: 2026  # match the local TeX Live
+        packages: |
+          scheme-basic
+          xetex biber latexmk
+          biblatex biblatex-vancouver logreq
+          fontspec fontawesome5 ebgaramond fontname
+          koma-script parskip titlesec caption footmisc xcolor xstring
+          
+    - name: Build
+      run: make build
